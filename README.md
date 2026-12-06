@@ -6,7 +6,15 @@ the tool server inside each container. The standalone API uses a Docker socket.
 Keep the API on a trusted network and apply the deployment's access controls
 to its published port.
 
-## Local development
+## Start here
+
+| Topic | Guide |
+| --- | --- |
+| HTTP contract | [API implementation](src/sandbox_runtime/api.py) |
+| Client integration | [Client example](examples/client_usage.py) |
+| Development commands | [Makefile](Makefile) |
+
+## Setup
 
 Use Docker Engine with Compose to run the service. Keep
 `llm-agents-orchestrator` as a sibling checkout because the base container
@@ -24,6 +32,10 @@ The running service serves the OpenAPI reference at `/docs`.
 Docker containers whose names match `platform-`, including sessions created
 by another deployment on the same Docker daemon.
 
+## Verification
+
+Run `poetry install` and `make test` to check the Python service and client.
+
 ## API and client
 
 | Request | Purpose |
@@ -40,5 +52,3 @@ The [Python client](src/sandbox_runtime/client.py) uses `SANDBOX_RUNTIME_URL`
 when constructed without a URL. The [client example](examples/client_usage.py)
 shows the session lifecycle and cleanup. The [terminal client](cli.py) can also
 inspect and manage sessions.
-
-Run `poetry install` and `make test` to check the Python service and client.
